@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRO DELIVERY – Entrar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#0f172a,#1e1b4b,#0f172a); min-height:100vh; }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+<div class="w-full max-w-md">
+
+  <!-- Logo -->
+  <div class="text-center mb-8">
+    <div class="inline-flex items-center gap-3 mb-2">
+      <div class="bg-indigo-600 p-3 rounded-2xl shadow-lg shadow-indigo-900/50">
+        <i class="fas fa-motorcycle text-white text-2xl"></i>
+      </div>
+      <span class="text-white font-black text-3xl">PRO<span class="text-indigo-400"> DELIVERY</span></span>
+    </div>
+    <p class="text-slate-400 text-sm">Sistema PDV para marmitarias</p>
+  </div>
+
+  <!-- Card -->
+  <div class="bg-white rounded-3xl shadow-2xl p-8">
+    <!-- Tabs -->
+    <div class="flex bg-slate-100 rounded-2xl p-1 mb-8">
+      <button onclick="showTab('login')" id="tab-login" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-white shadow text-slate-800 transition">Entrar</button>
+      <button onclick="showTab('register')" id="tab-register" class="flex-1 py-2.5 rounded-xl font-bold text-sm text-slate-500 transition">Criar conta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="form-login" class="space-y-4">
+      <div>
+        <label class="text-xs font-bold text-slate-500 uppercase ml-1">E-mail</label>
+        <input id="login-email" type="email" placeholder="seu@email.com"
+          class="w-full mt-1 px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Senha</label>
+        <div class="relative mt-1">
+          <input id="login-senha" type="password" placeholder="••••••••"
+            class="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-12">
+          <button onclick="toggleSenha('login-senha')" class="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600"><i class="fas fa-eye text-sm"></i></button>
+        </div>
+      </div>
+      <button onclick="fazerLogin()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
+        <i class="fas fa-sign-in-alt"></i> Entrar
+      </button>
+      <button onclick="esqueciSenha()" class="w-full text-sm text-slate-400 hover:text-indigo-600 transition font-semibold">Esqueci minha senha</button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="form-register" class="hidden space-y-4">
+      <div>
+        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Nome da sua marmitaria</label>
+        <input id="reg-nome" type="text" placeholder="Ex: Marmitas da Maria"
+          class="w-full mt-1 px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500 uppercase ml-1">E-mail</label>
+        <input id="reg-email" type="email" placeholder="seu@email.com"
+          class="w-full mt-1 px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Telefone (WhatsApp)</label>
+        <input id="reg-telefone" type="tel" placeholder="(42) 99999-9999"
+          class="w-full mt-1 px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-500 uppercase ml-1">Senha</label>
+        <div class="relative mt-1">
+          <input id="reg-senha" type="password" placeholder="Mínimo 6 caracteres"
+            class="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 font-semibold text-slate-800 pr-12">
+          <button onclick="toggleSenha('reg-senha')" class="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600"><i class="fas fa-eye text-sm"></i></button>
+        </div>
+      </div>
+      <div class="bg-green-50 border border-green-200 rounded-2xl p-4 text-center">
+        <p class="text-green-700 font-bold text-sm">🎉 7 dias grátis ao criar sua conta</p>
+        <p class="text-green-600 text-xs mt-1">Sem cartão. Cancele quando quiser.</p>
+      </div>
+      <button onclick="criarConta()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3.5 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
+        <i class="fas fa-user-plus"></i> Criar minha conta
+      </button>
+    </div>
+  </div>
+
+  <p class="text-center text-slate-500 text-xs mt-6">
+    Dúvidas? <a href="https://wa.me/5542998526813" class="text-green-400 font-bold hover:underline"><i class="fab fa-whatsapp"></i> (42) 99852-6813</a>
+  </p>
+  <p class="text-center text-slate-600 text-xs mt-2"><a href="../" class="hover:text-slate-400">← Voltar ao site</a></p>
+</div>
+
+<script>
+// ── COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE ──────────────────────
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAC2gWRAnQwvKPOK30VinyDA0lK6HEosgg",
+  authDomain: "prodelivery-355e7.firebaseapp.com",
+  projectId: "prodelivery-355e7",
+  storageBucket: "prodelivery-355e7.firebasestorage.app",
+  messagingSenderId: "31901800282",
+  appId: "1:31901800282:web:7a86d1f62f9f3a0bd7c563"
+};
+
+// ──────────────────────────────────────────────────────────────────────────
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth();
+const db   = firebase.firestore();
+
+const TRIAL_DAYS = 7;
+
+// Se já logado, verifica e redireciona
+auth.onAuthStateChanged(async user => {
+  if (user) await verificarERedirect(user);
+});
+
+// ── Tabs ──
+function showTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+  document.getElementById('form-register').classList.toggle('hidden', isLogin);
+  document.getElementById('tab-login').className    = `flex-1 py-2.5 rounded-xl font-bold text-sm transition ${isLogin ? 'bg-white shadow text-slate-800' : 'text-slate-500'}`;
+  document.getElementById('tab-register').className = `flex-1 py-2.5 rounded-xl font-bold text-sm transition ${!isLogin ? 'bg-white shadow text-slate-800' : 'text-slate-500'}`;
+}
+
+function toggleSenha(id) {
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+// ── Login ──
+async function fazerLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const senha = document.getElementById('login-senha').value;
+  if (!email || !senha) return Swal.fire('Atenção', 'Preencha e-mail e senha.', 'warning');
+  try {
+    Swal.fire({ title: 'Entrando...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    const { user } = await auth.signInWithEmailAndPassword(email, senha);
+    await verificarERedirect(user);
+  } catch(e) { Swal.fire('Erro', traduzirErro(e.code), 'error'); }
+}
+
+// ── Cadastro ──
+async function criarConta() {
+  const nome     = document.getElementById('reg-nome').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const telefone = document.getElementById('reg-telefone').value.trim();
+  const senha    = document.getElementById('reg-senha').value;
+  if (!nome || !email || !senha) return Swal.fire('Atenção', 'Preencha todos os campos.', 'warning');
+  if (senha.length < 6) return Swal.fire('Senha fraca', 'Use pelo menos 6 caracteres.', 'warning');
+  try {
+    Swal.fire({ title: 'Criando conta...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    const { user } = await auth.createUserWithEmailAndPassword(email, senha);
+    const trialEnd = new Date();
+    trialEnd.setDate(trialEnd.getDate() + TRIAL_DAYS);
+    await db.collection('tenants').doc(user.uid).set({
+      uid: user.uid, email, nome, telefone,
+      status: 'trial',
+      trialEnd: trialEnd.toISOString(),
+      createdAt: new Date().toISOString(),
+      mpSubscriptionId: null
+    });
+    await verificarERedirect(user);
+  } catch(e) { Swal.fire('Erro', traduzirErro(e.code), 'error'); }
+}
+
+// ── Verificar status e redirecionar ──
+async function verificarERedirect(user) {
+  const snap = await db.collection('tenants').doc(user.uid).get();
+  if (!snap.exists) {
+    Swal.fire('Conta não encontrada', 'Entre em contato com o suporte.', 'error');
+    return auth.signOut();
+  }
+  const t = snap.data();
+  if (t.status === 'blocked') {
+    Swal.fire('Bloqueado', 'Sua conta foi suspensa. Fale com o suporte: (42) 99852-6813.', 'error');
+    return auth.signOut();
+  }
+  if (t.status === 'trial' && new Date() > new Date(t.trialEnd)) {
+    await db.collection('tenants').doc(user.uid).update({ status: 'expired' });
+    return mostrarExpirado();
+  }
+  if (t.status === 'expired') return mostrarExpirado();
+  Swal.close();
+  window.location.href = 'pdv.html';
+}
+
+function mostrarExpirado() {
+  Swal.fire({
+    icon: 'warning', title: 'Período encerrado',
+    html: 'Assine agora por <b>R$ 49/mês</b> para continuar usando.',
+    confirmButtonText: '💳 Assinar agora', showCancelButton: true, cancelButtonText: 'Sair'
+  }).then(r => {
+    if (r.isConfirmed) window.location.href = '../#precos';
+    else auth.signOut();
+  });
+}
+
+async function esqueciSenha() {
+  const { value: email } = await Swal.fire({ title: 'Recuperar senha', input: 'email', inputPlaceholder: 'seu@email.com', confirmButtonText: 'Enviar', showCancelButton: true });
+  if (email) {
+    try { await auth.sendPasswordResetEmail(email); Swal.fire('Enviado!', 'Verifique sua caixa de entrada.', 'success'); }
+    catch(e) { Swal.fire('Erro', traduzirErro(e.code), 'error'); }
+  }
+}
+
+function traduzirErro(code) {
+  const m = { 'auth/user-not-found':'Usuário não encontrado.', 'auth/wrong-password':'Senha incorreta.', 'auth/email-already-in-use':'E-mail já cadastrado.', 'auth/invalid-email':'E-mail inválido.', 'auth/weak-password':'Senha muito fraca.', 'auth/too-many-requests':'Muitas tentativas. Aguarde.', 'auth/network-request-failed':'Sem conexão.' };
+  return m[code] || 'Erro inesperado. Tente novamente.';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { if (!document.getElementById('form-login').classList.contains('hidden')) fazerLogin(); else criarConta(); } });
+</script>
+</body>
+</html>

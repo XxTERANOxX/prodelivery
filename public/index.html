@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRO DELIVERY – Sistema PDV para Marmitarias</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+    .card-hover { transition: transform .2s, box-shadow .2s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(79,70,229,.15); }
+    .badge-new { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- NAVBAR -->
+<nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="bg-indigo-600 p-2 rounded-lg"><i class="fas fa-motorcycle text-white"></i></div>
+      <span class="text-white font-black text-xl">PRO<span class="text-indigo-400"> DELIVERY</span></span>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-slate-400 text-sm font-semibold">
+      <a href="#funcionalidades" class="hover:text-white transition">Funcionalidades</a>
+      <a href="#precos" class="hover:text-white transition">Preços</a>
+      <a href="#faq" class="hover:text-white transition">Dúvidas</a>
+      <a href="https://wa.me/5542998526813" class="hover:text-green-400 transition flex items-center gap-1"><i class="fab fa-whatsapp"></i> Suporte</a>
+      <a href="app/" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl transition font-bold">Testar grátis</a>
+    </div>
+    <a href="app/" class="md:hidden bg-indigo-600 text-white text-sm font-bold px-4 py-2 rounded-xl">Testar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="gradient-hero text-white py-24 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <span class="badge-new inline-block bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full mb-6 uppercase tracking-widest">
+      🚀 7 dias grátis · Sem cartão · Sem instalar nada
+    </span>
+    <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+      Chega de caderno e<br><span class="text-indigo-400">confusão no caixa</span>
+    </h1>
+    <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+      Sistema completo para marmitaria: pedidos, fiado, relatórios, impressão térmica e QR Code para entrega — tudo no celular, sem instalar nada.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="app/" class="bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg px-8 py-4 rounded-2xl transition shadow-xl shadow-indigo-900/50">
+        <i class="fas fa-rocket mr-2"></i> Começar grátis agora
+      </a>
+      <a href="#funcionalidades" class="bg-white/10 hover:bg-white/20 text-white font-bold text-lg px-8 py-4 rounded-2xl transition border border-white/20">
+        Ver funcionalidades →
+      </a>
+    </div>
+    <p class="text-slate-500 text-sm mt-6">7 dias grátis · Depois R$ 49/mês · Cancela quando quiser</p>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="bg-slate-800 py-8 px-4">
+  <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-8 text-center">
+    <div><div class="text-3xl font-black text-indigo-400">100%</div><div class="text-slate-400 text-sm">Funciona offline</div></div>
+    <div><div class="text-3xl font-black text-indigo-400">78mm</div><div class="text-slate-400 text-sm">Impressão térmica</div></div>
+    <div><div class="text-3xl font-black text-indigo-400">QR Code</div><div class="text-slate-400 text-sm">Endereço pro motoboy</div></div>
+    <div><div class="text-3xl font-black text-indigo-400">Fiado</div><div class="text-slate-400 text-sm">Controle de empresa</div></div>
+    <div><div class="text-3xl font-black text-indigo-400">Excel</div><div class="text-slate-400 text-sm">Exporta relatório</div></div>
+  </div>
+</div>
+
+<!-- DOR DO CLIENTE -->
+<section class="py-16 px-4 bg-white">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl font-black mb-6 text-slate-800">Você se identifica com isso?</h2>
+    <div class="grid md:grid-cols-3 gap-6 text-left">
+      <div class="bg-red-50 border border-red-100 rounded-2xl p-5">
+        <div class="text-2xl mb-3">😩</div>
+        <p class="font-bold text-red-700 text-sm">"Perco o controle de quem me deve fiado e não sei quanto entrou hoje."</p>
+      </div>
+      <div class="bg-red-50 border border-red-100 rounded-2xl p-5">
+        <div class="text-2xl mb-3">📝</div>
+        <p class="font-bold text-red-700 text-sm">"Anoto pedido no caderno, erro troco, motoboy pega endereço errado..."</p>
+      </div>
+      <div class="bg-red-50 border border-red-100 rounded-2xl p-5">
+        <div class="text-2xl mb-3">😤</div>
+        <p class="font-bold text-red-700 text-sm">"No fim do dia não sei quanto vendi, quanto tenho no caixa nem o que mais saiu."</p>
+      </div>
+    </div>
+    <p class="text-slate-500 mt-8 text-lg font-semibold">O <span class="text-indigo-600 font-black">PRO DELIVERY</span> resolve tudo isso — e ainda cabe no bolso.</p>
+  </div>
+</section>
+
+<!-- FUNCIONALIDADES -->
+<section id="funcionalidades" class="py-20 px-4 bg-slate-50">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-4xl font-black text-center mb-4">Tudo que sua marmitaria precisa</h2>
+    <p class="text-center text-slate-500 mb-14 text-lg">Em um único sistema, simples e rápido.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-cash-register text-indigo-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Caixa e PDV completo</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Abra e feche o caixa, registre sangrias e veja o saldo em tempo real. Suporte a Dinheiro, PIX, Cartão e pagamento Misto.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-qrcode text-purple-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">QR Code de entrega</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Cada pedido gera um QR Code com o endereço do cliente. O motoboy escaneia e abre o mapa direto — sem erro de endereço.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-building text-red-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Fiado e Conta Empresa</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Registre empresas e clientes fiados. Faça quitações parciais por data com aviso automático de saldo negativo no balcão.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-chart-bar text-green-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Relatórios completos</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Relatório diário e por período com filtro de datas. Veja quais produtos mais vendem, formas de pagamento e faturamento total. Exporta pro Excel.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-print text-cyan-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Impressão térmica 78mm</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Cupom formatado com logo, endereço, QR Code, forma de pagamento e número do pedido do dia. Funciona em qualquer impressora térmica.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-map-marker-alt text-yellow-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Taxas de entrega por bairro</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Cadastre bairros com valores de entrega diferentes. O sistema adiciona a taxa automaticamente ao pedido, sem precisar calcular na cabeça.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-boxes text-orange-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Controle de estoque</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Cadastre produtos com estoque. Receba alertas de quantidade baixa e veja badges direto no card do produto.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-history text-pink-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">Histórico permanente</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Todos os pedidos ficam salvos. Filtre por cliente, telefone, número de pedido ou forma de pagamento. Veja o histórico geral ou dia a dia.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+        <div class="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center mb-4"><i class="fas fa-mobile-alt text-rose-600 text-xl"></i></div>
+        <h3 class="font-black text-lg mb-2">100% mobile · Offline</h3>
+        <p class="text-slate-500 text-sm leading-relaxed">Interface adaptada para celular. Funciona no navegador sem instalar app. Android, iPhone ou computador. Funciona mesmo sem internet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="bg-slate-900 py-16 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl font-black text-white mb-4">Simples de usar. Sério de resultado.</h2>
+    <p class="text-slate-400 mb-10">Interface limpa e intuitiva. Qualquer atendente aprende em minutos.</p>
+    <div class="bg-slate-800 rounded-2xl p-4 border border-slate-700">
+      <div class="bg-slate-900 rounded-xl aspect-video flex items-center justify-center">
+        <div class="text-center">
+          <i class="fas fa-play-circle text-indigo-400 text-6xl mb-4 opacity-60"></i>
+          <p class="text-slate-400 mb-2">Teste grátis direto no navegador</p>
+          <p class="text-slate-500 text-sm mb-4">Sem cadastro, sem cartão, sem instalar nada</p>
+          <a href="app/" class="inline-block mt-2 bg-indigo-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-indigo-500 transition">Abrir o sistema agora →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos" class="py-20 px-4 bg-white">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-4xl font-black text-center mb-4">Preço justo. Sem surpresa.</h2>
+    <p class="text-center text-slate-500 mb-14 text-lg">Um plano simples com tudo incluso. Menos que R$ 2 por dia.</p>
+    <div class="flex flex-col md:flex-row gap-6 justify-center items-stretch">
+      <div class="bg-white rounded-2xl p-8 border-2 border-slate-200 flex-1 max-w-sm">
+        <h3 class="font-black text-xl mb-2">Trial Gratuito</h3>
+        <div class="text-4xl font-black text-slate-800 mb-1">R$ 0</div>
+        <div class="text-slate-400 text-sm mb-6">por 7 dias · sem cartão</div>
+        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+          <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-0.5"></i>Acesso completo ao sistema</li>
+          <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-0.5"></i>Todos os recursos liberados</li>
+          <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-0.5"></i>Sem precisar de cartão</li>
+          <li class="flex gap-2"><i class="fas fa-times text-slate-300 mt-0.5"></i>Expira em 7 dias</li>
+        </ul>
+        <a href="app/" class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-xl transition">Começar grátis</a>
+      </div>
+      <div class="bg-slate-900 rounded-2xl p-8 border-2 border-indigo-500 flex-1 max-w-sm shadow-2xl shadow-indigo-900/30 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs font-black px-4 py-1 rounded-full uppercase">Mais popular</div>
+        <h3 class="font-black text-xl mb-2 text-white">PRO DELIVERY</h3>
+        <div class="text-4xl font-black text-white mb-1">R$ 49</div>
+        <div class="text-indigo-300 text-sm mb-6">por mês · cancela quando quiser</div>
+        <ul class="space-y-3 text-sm text-indigo-100 mb-8">
+          <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Tudo do trial</li>
+          <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Acesso permanente</li>
+          <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Dados salvos na nuvem</li>
+          <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Suporte via WhatsApp</li>
+          <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Atualizações automáticas</li>
+        </ul>
+        <a href="app/" class="block w-full text-center bg-indigo-600 text-white hover:bg-indigo-500 font-black py-3 rounded-xl transition">Assinar agora</a>
+      </div>
+    </div>
+    <p class="text-center text-slate-400 text-sm mt-8">💳 Pagamento por PIX ou cartão via Mercado Pago · Cancelamento imediato sem multa</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-slate-900 py-20 px-4">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-4xl font-black text-white text-center mb-14">Dúvidas frequentes</h2>
+    <div class="space-y-4">
+      <details class="bg-slate-800 rounded-2xl p-6 group">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">Preciso instalar algum programa? <i class="fas fa-plus text-slate-400 group-open:rotate-45 transition-transform"></i></summary>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed">Não. O sistema funciona direto no navegador do celular, tablet ou computador. Sem instalar absolutamente nada.</p>
+      </details>
+      <details class="bg-slate-800 rounded-2xl p-6 group">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">Funciona sem internet? <i class="fas fa-plus text-slate-400 group-open:rotate-45 transition-transform"></i></summary>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed">Sim! Os dados ficam salvos no aparelho. Você usa normalmente sem internet. Só precisa de conexão para fazer login e sincronizar com a nuvem.</p>
+      </details>
+      <details class="bg-slate-800 rounded-2xl p-6 group">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">Como funciona o pagamento da assinatura? <i class="fas fa-plus text-slate-400 group-open:rotate-45 transition-transform"></i></summary>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed">Aceitamos PIX e cartão de crédito via Mercado Pago. A cobrança é mensal e você cancela quando quiser, sem multa e sem burocracia.</p>
+      </details>
+      <details class="bg-slate-800 rounded-2xl p-6 group">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">Meus dados ficam seguros? <i class="fas fa-plus text-slate-400 group-open:rotate-45 transition-transform"></i></summary>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed">Sim. Os dados são salvos com segurança e isolados por empresa. Nenhum outro cliente acessa seus pedidos, clientes ou relatórios.</p>
+      </details>
+      <details class="bg-slate-800 rounded-2xl p-6 group">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">E se eu tiver dificuldade pra usar? <i class="fas fa-plus text-slate-400 group-open:rotate-45 transition-transform"></i></summary>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed">Clientes ativos têm suporte via WhatsApp pelo número <strong class="text-white">(42) 99852-6813</strong>. Respondemos em até 24 horas em dias úteis.</p>
+      </details>
+      <details class="bg-slate-800 rounded-2xl p-6 group">
+        <summary class="font-bold text-white cursor-pointer list-none flex justify-between items-center">Posso usar em mais de um celular? <i class="fas fa-plus text-slate-400 group-open:rotate-45 transition-transform"></i></summary>
+        <p class="text-slate-400 mt-3 text-sm leading-relaxed">Sim. Você pode acessar de qualquer dispositivo com o mesmo login. Ideal para um celular no balcão e outro na cozinha.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="py-20 px-4 bg-indigo-600">
+  <div class="max-w-2xl mx-auto text-center">
+    <h2 class="text-4xl font-black text-white mb-4">Comece hoje, grátis por 7 dias</h2>
+    <p class="text-indigo-200 text-lg mb-8">Sem cartão. Sem burocracia. Cancele quando quiser.</p>
+    <a href="app/" class="inline-block bg-white text-indigo-600 hover:bg-indigo-50 font-black text-xl px-10 py-5 rounded-2xl shadow-2xl transition">
+      <i class="fas fa-rocket mr-2"></i> Quero testar grátis
+    </a>
+    <p class="text-indigo-200 text-sm mt-6">Dúvidas? Fale pelo WhatsApp: <a href="https://wa.me/5542998526813" class="underline font-bold">(42) 99852-6813</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 py-8 px-4 text-center">
+  <div class="flex items-center justify-center gap-3 mb-4">
+    <div class="bg-indigo-600 p-2 rounded-lg"><i class="fas fa-motorcycle text-white text-sm"></i></div>
+    <span class="text-white font-black">PRO DELIVERY</span>
+  </div>
+  <p class="text-slate-500 text-sm">© 2025 PRO DELIVERY · Feito com ❤️ para marmitarias brasileiras</p>
+  <div class="flex justify-center gap-6 mt-4 text-slate-600 text-sm">
+    <a href="#" class="hover:text-slate-400">Termos de uso</a>
+    <a href="#" class="hover:text-slate-400">Privacidade</a>
+    <a href="https://wa.me/5542998526813" class="hover:text-green-400"><i class="fab fa-whatsapp mr-1"></i>(42) 99852-6813</a>
+  </div>
+</footer>
+
+</body>
+</html>

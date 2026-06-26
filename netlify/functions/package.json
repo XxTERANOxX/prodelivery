@@ -1,0 +1,11 @@
+{
+  "name": "prodelivery-functions",
+  "version": "1.0.0",
+  "description": "PRO DELIVERY — Netlify Functions",
+  "dependencies": {
+    "@netlify/functions": "^2.6.0",
+    "firebase-admin": "^12.0.0",
+    "node-fetch": "^2.7.0"
+  },
+  "engines": { "node": "18" }
+}

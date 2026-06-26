@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRO DELIVERY – Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+<!-- LOGIN -->
+<div id="admin-login" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
+  <div class="bg-white rounded-3xl shadow-2xl p-10 w-full max-w-sm text-center">
+    <div class="bg-red-600 p-3 rounded-2xl inline-block mb-4"><i class="fas fa-shield-alt text-white text-2xl"></i></div>
+    <h1 class="font-black text-2xl mb-1">Admin Panel</h1>
+    <p class="text-slate-400 text-sm mb-6">PRO DELIVERY</p>
+    <input id="admin-secret" type="password" placeholder="Senha Admin"
+      class="w-full p-3 border border-slate-200 rounded-xl mb-4 outline-none focus:ring-2 focus:ring-red-400 text-sm text-center font-bold tracking-widest">
+    <button onclick="adminLogin()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3 rounded-2xl transition">
+      <i class="fas fa-sign-in-alt mr-2"></i> Entrar
+    </button>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="admin-panel" class="hidden">
+  <header class="bg-slate-900 h-16 flex items-center justify-between px-6 shadow-lg sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="bg-indigo-600 p-2 rounded-lg"><i class="fas fa-motorcycle text-white"></i></div>
+      <span class="text-white font-black text-lg">PRO DELIVERY <span class="text-red-400 text-sm ml-2">ADMIN</span></span>
+    </div>
+    <div class="flex items-center gap-4">
+      <button onclick="loadAll()" class="text-slate-400 hover:text-white text-sm font-bold flex items-center gap-1 transition"><i class="fas fa-sync-alt"></i> Atualizar</button>
+      <button onclick="adminLogout()" class="text-slate-400 hover:text-red-400 text-sm font-bold transition"><i class="fas fa-sign-out-alt"></i> Sair</button>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+
+    <!-- Cards resumo -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200"><div class="text-xs font-bold text-slate-400 uppercase mb-1">Total</div><div id="stat-total" class="text-3xl font-black text-slate-800">—</div></div>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200"><div class="text-xs font-bold text-green-500 uppercase mb-1">Ativos</div><div id="stat-active" class="text-3xl font-black text-green-600">—</div></div>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200"><div class="text-xs font-bold text-yellow-500 uppercase mb-1">Trial</div><div id="stat-trial" class="text-3xl font-black text-yellow-600">—</div></div>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200"><div class="text-xs font-bold text-red-400 uppercase mb-1">Bloq/Exp</div><div id="stat-blocked" class="text-3xl font-black text-red-500">—</div></div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap gap-3 items-center">
+      <input id="busca" oninput="filtrar()" placeholder="Buscar nome ou e-mail..."
+        class="flex-1 min-w-48 p-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-400">
+      <select id="filtro-status" onchange="filtrar()"
+        class="p-2.5 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-400 font-semibold text-slate-600">
+        <option value="">Todos</option>
+        <option value="trial">Trial</option>
+        <option value="active">Ativo</option>
+        <option value="expired">Expirado</option>
+        <option value="blocked">Bloqueado</option>
+      </select>
+    </div>
+
+    <!-- Tabela clientes -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+        <h2 class="font-black text-lg text-slate-800">Clientes</h2>
+        <span id="count-label" class="text-xs text-slate-400 font-bold"></span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-bold">
+            <tr>
+              <th class="p-4">Nome / Loja</th>
+              <th class="p-4">E-mail</th>
+              <th class="p-4">Telefone</th>
+              <th class="p-4">Status</th>
+              <th class="p-4">Trial / Assinatura</th>
+              <th class="p-4">Cadastro</th>
+              <th class="p-4 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-clientes" class="divide-y divide-slate-100"></tbody>
+        </table>
+        <div id="tabela-vazia" class="hidden p-12 text-center text-slate-400">
+          <i class="fas fa-users text-4xl opacity-30 mb-3 block"></i><p class="font-bold">Nenhum cliente encontrado</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Webhooks -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-5 border-b border-slate-100">
+        <h2 class="font-black text-lg text-slate-800">Últimos Webhooks — Mercado Pago</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-500 text-xs uppercase font-bold">
+            <tr><th class="p-4">Data</th><th class="p-4">Tipo</th><th class="p-4">Status MP</th><th class="p-4">E-mail</th><th class="p-4">Valor</th><th class="p-4">Ação</th></tr>
+          </thead>
+          <tbody id="tabela-webhooks" class="divide-y divide-slate-100"></tbody>
+        </table>
+        <div id="webhooks-vazio" class="hidden p-8 text-center text-slate-400 text-sm">Nenhum webhook recebido ainda.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Config ──
+// SUBSTITUA pela URL do seu site no Netlify + a sua ADMIN_SECRET
+const API_BASE    = 'https://SEU-SITE.netlify.app/api/admin-action';
+const ADMIN_SECRET_KEY = 'admin_secret_local'; // chave para salvar no sessionStorage
+
+let _secret = '';
+let _clientes = [];
+
+// ── Login ──
+function adminLogin() {
+  const s = document.getElementById('admin-secret').value.trim();
+  if (!s) return Swal.fire('Atenção', 'Digite a senha.', 'warning');
+  _secret = s;
+  sessionStorage.setItem(ADMIN_SECRET_KEY, s);
+  loadAll();
+}
+function adminLogout() { sessionStorage.removeItem(ADMIN_SECRET_KEY); location.reload(); }
+
+// Auto-login se session ativa
+window.addEventListener('load', () => {
+  const s = sessionStorage.getItem(ADMIN_SECRET_KEY);
+  if (s) { _secret = s; loadAll(); }
+});
+
+async function apiCall(action, extra = {}) {
+  const res = await fetch(API_BASE, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret: _secret, action, ...extra })
+  });
+  if (res.status === 401) {
+    Swal.fire('Acesso Negado', 'Senha incorreta.', 'error');
+    sessionStorage.removeItem(ADMIN_SECRET_KEY);
+    location.reload();
+    return null;
+  }
+  return res.json();
+}
+
+async function loadAll() {
+  Swal.fire({ title: 'Carregando...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  try {
+    const [dataClientes, dataWebhooks] = await Promise.all([
+      apiCall('listar'),
+      apiCall('webhooks')
+    ]);
+    if (!dataClientes) return;
+    _clientes = dataClientes.tenants || [];
+    atualizarStats();
+    filtrar();
+    renderWebhooks(dataWebhooks?.logs || []);
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-panel').classList.remove('hidden');
+    Swal.close();
+  } catch(e) {
+    Swal.fire('Erro', 'Falha ao conectar: ' + e.message, 'error');
+  }
+}
+
+function atualizarStats() {
+  document.getElementById('stat-total').textContent   = _clientes.length;
+  document.getElementById('stat-active').textContent  = _clientes.filter(t => t.status === 'active').length;
+  document.getElementById('stat-trial').textContent   = _clientes.filter(t => t.status === 'trial').length;
+  document.getElementById('stat-blocked').textContent = _clientes.filter(t => t.status === 'blocked' || t.status === 'expired').length;
+}
+
+function filtrar() {
+  const busca  = (document.getElementById('busca').value || '').toLowerCase();
+  const status = document.getElementById('filtro-status').value;
+  const lista  = _clientes.filter(t =>
+    (!busca  || (t.nome || '').toLowerCase().includes(busca) || (t.email || '').toLowerCase().includes(busca)) &&
+    (!status || t.status === status)
+  );
+  renderClientes(lista);
+  document.getElementById('count-label').textContent = `${lista.length} de ${_clientes.length}`;
+}
+
+const BADGE = { trial:'bg-yellow-100 text-yellow-700', active:'bg-green-100 text-green-700', expired:'bg-red-100 text-red-600', blocked:'bg-red-900 text-red-300' };
+
+function renderClientes(lista) {
+  const tbody = document.getElementById('tabela-clientes');
+  const vazio = document.getElementById('tabela-vazia');
+  if (!lista.length) { tbody.innerHTML = ''; vazio.classList.remove('hidden'); return; }
+  vazio.classList.add('hidden');
+
+  tbody.innerHTML = lista.map(t => {
+    const badge = BADGE[t.status] || 'bg-slate-100 text-slate-600';
+    const criado = t.createdAt ? new Date(t.createdAt).toLocaleDateString('pt-BR') : '—';
+    let subInfo = '—';
+    if (t.status === 'trial' && t.trialEnd) {
+      const dias = Math.ceil((new Date(t.trialEnd) - new Date()) / 86400000);
+      subInfo = dias > 0 ? `<span class="text-yellow-600 font-bold">${dias}d rest.</span>` : `<span class="text-red-500 font-bold">Expirado</span>`;
+    } else if (t.status === 'active') {
+      subInfo = t.mpSubscriptionId
+        ? `<span class="text-green-600 text-xs font-bold">${t.mpSubscriptionId.substring(0,14)}…</span>`
+        : '<span class="text-green-600">Ativo manual</span>';
+    }
+    const zap = t.telefone ? `<a href="https://wa.me/55${t.telefone.replace(/\D/g,'')}" target="_blank" class="text-green-500 hover:text-green-700 ml-1"><i class="fab fa-whatsapp"></i></a>` : '';
+    return `<tr class="hover:bg-slate-50 transition border-b border-slate-100">
+      <td class="p-4 font-bold text-slate-800">${t.nome || '—'}</td>
+      <td class="p-4 text-xs text-slate-500">${t.email || '—'}</td>
+      <td class="p-4 text-xs">${t.telefone || '—'}${zap}</td>
+      <td class="p-4"><span class="text-xs font-black px-3 py-1 rounded-full ${badge}">${t.status}</span></td>
+      <td class="p-4 text-xs">${subInfo}</td>
+      <td class="p-4 text-xs text-slate-400">${criado}</td>
+      <td class="p-4">
+        <div class="flex justify-center gap-2">
+          <button onclick="ativar('${t.uid}')" title="Ativar" class="text-green-500 hover:text-green-700 text-sm"><i class="fas fa-check-circle"></i></button>
+          <button onclick="extenderTrial('${t.uid}')" title="Estender Trial" class="text-yellow-500 hover:text-yellow-700 text-sm"><i class="fas fa-clock"></i></button>
+          <button onclick="bloquear('${t.uid}','${t.status}')" title="Bloquear/Desbloquear" class="text-red-400 hover:text-red-600 text-sm"><i class="fas fa-ban"></i></button>
+          <button onclick="verDetalhes('${t.uid}')" title="Detalhes" class="text-slate-400 hover:text-indigo-600 text-sm"><i class="fas fa-eye"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function ativar(uid) {
+  const { isConfirmed } = await Swal.fire({ title: 'Ativar cliente?', icon: 'question', showCancelButton: true, confirmButtonColor: '#16a34a', confirmButtonText: 'Ativar' });
+  if (!isConfirmed) return;
+  await apiCall('ativar', { uid });
+  const t = _clientes.find(x => x.uid === uid); if (t) t.status = 'active';
+  atualizarStats(); filtrar();
+  Swal.fire({ icon: 'success', title: 'Ativado!', timer: 1200, showConfirmButton: false });
+}
+
+async function extenderTrial(uid) {
+  const { value: dias } = await Swal.fire({ title: 'Estender Trial', input: 'number', inputLabel: 'Dias a adicionar:', inputValue: 7, showCancelButton: true, confirmButtonColor: '#d97706' });
+  if (!dias) return;
+  const res = await apiCall('trial', { uid, dias: parseInt(dias) });
+  if (res?.ok) {
+    const t = _clientes.find(x => x.uid === uid);
+    if (t) { t.status = 'trial'; t.trialEnd = res.trialEnd; }
+    atualizarStats(); filtrar();
+    Swal.fire({ icon: 'success', title: `+${dias} dias!`, timer: 1200, showConfirmButton: false });
+  }
+}
+
+async function bloquear(uid, statusAtual) {
+  const bloqueando = statusAtual !== 'blocked';
+  const { isConfirmed } = await Swal.fire({
+    title: bloqueando ? 'Bloquear?' : 'Desbloquear?', icon: 'warning', showCancelButton: true,
+    confirmButtonColor: bloqueando ? '#dc2626' : '#16a34a',
+    confirmButtonText: bloqueando ? 'Bloquear' : 'Desbloquear'
+  });
+  if (!isConfirmed) return;
+  await apiCall(bloqueando ? 'bloquear' : 'ativar', { uid });
+  const t = _clientes.find(x => x.uid === uid);
+  if (t) t.status = bloqueando ? 'blocked' : 'active';
+  atualizarStats(); filtrar();
+  Swal.fire({ icon: 'success', title: bloqueando ? 'Bloqueado!' : 'Desbloqueado!', timer: 1200, showConfirmButton: false });
+}
+
+function verDetalhes(uid) {
+  const t = _clientes.find(x => x.uid === uid); if (!t) return;
+  Swal.fire({
+    title: t.nome || 'Cliente',
+    html: `<div class="text-left text-sm space-y-2">
+      <div><b>UID:</b> <code class="bg-slate-100 px-1 rounded text-xs break-all">${t.uid}</code></div>
+      <div><b>E-mail:</b> ${t.email || '—'}</div>
+      <div><b>Telefone:</b> ${t.telefone || '—'}</div>
+      <div><b>Status:</b> ${t.status}</div>
+      <div><b>Cadastro:</b> ${t.createdAt ? new Date(t.createdAt).toLocaleString('pt-BR') : '—'}</div>
+      <div><b>Trial até:</b> ${t.trialEnd ? new Date(t.trialEnd).toLocaleDateString('pt-BR') : '—'}</div>
+      <div><b>ID Assinatura MP:</b> ${t.mpSubscriptionId || '—'}</div>
+    </div>`,
+    confirmButtonText: 'Fechar'
+  });
+}
+
+function renderWebhooks(logs) {
+  const tbody = document.getElementById('tabela-webhooks');
+  const vazio = document.getElementById('webhooks-vazio');
+  if (!logs.length) { tbody.innerHTML = ''; vazio.classList.remove('hidden'); return; }
+  vazio.classList.add('hidden');
+  const statusClass = s => s === 'authorized' || s === 'active' || s === 'approved' ? 'text-green-600' : s === 'cancelled' ? 'text-red-500' : 'text-yellow-600';
+  tbody.innerHTML = logs.map(w => {
+    const dt = w.receivedAt ? new Date(w.receivedAt).toLocaleString('pt-BR') : '—';
+    return `<tr class="hover:bg-slate-50 border-b border-slate-100">
+      <td class="p-3 text-xs">${dt}</td>
+      <td class="p-3 text-xs font-bold">${w.type || '—'}</td>
+      <td class="p-3 text-xs font-bold ${statusClass(w.mpStatus)}">${w.mpStatus || '—'}</td>
+      <td class="p-3 text-xs">${w.payerEmail || '—'}</td>
+      <td class="p-3 text-xs font-bold">R$ ${(w.amount || 0).toFixed(2).replace('.',',')}</td>
+      <td class="p-3 text-xs">${w.action || '—'}</td>
+    </tr>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

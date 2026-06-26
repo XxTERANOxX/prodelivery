@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/mp-webhook"
+  to   = "/.netlify/functions/mp-webhook"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin-action"
+  to   = "/.netlify/functions/admin-action"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"

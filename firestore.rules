@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada tenant só acessa os próprios dados
+    match /tenants/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Logs de webhook — só o Cloud Function (admin SDK) escreve
+    // O painel admin lê via SDK admin (sem regras de client)
+    match /webhook_logs/{logId} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}

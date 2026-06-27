@@ -2,6 +2,9 @@
   publish = "."
   functions = "netlify/functions"
 
+[[plugins]]
+  package = "@netlify/plugin-functions-install-core"
+
 [[redirects]]
   from = "/api/mp-webhook"
   to   = "/.netlify/functions/mp-webhook"
